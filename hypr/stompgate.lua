@@ -20,7 +20,7 @@ o.window({ class = "^steam_app_cortexcontrol$" }, { tile = true, pseudo = true, 
 
 -- Keyboard control. Q for Quad Cortex. Scenes and the tuner go over MIDI, so the
 -- QC needs MIDI OVER USB on (Settings > Device > MIDI); each press shows the OSD.
-o.bind("SUPER + SHIFT + Q", "Stompgate: show or hide Cortex Control", "stompgate --toggle")
+o.bind("SUPER + CTRL + ALT + Q", "Stompgate: show or hide Cortex Control", "stompgate --toggle")
 o.bind("SUPER + ALT + Q", "Stompgate: tuner on/off", "stompgate-qc --osd tuner toggle")
 o.bind("SUPER + ALT + N", "Stompgate: next scene", "stompgate-qc --osd scene next")
 o.bind("SUPER + ALT + P", "Stompgate: previous scene", "stompgate-qc --osd scene prev")

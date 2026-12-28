@@ -35,6 +35,7 @@ mode=""
 hypr=1
 plugin=1
 menu=1
+refresh_icon=0 # set after installing the app, whose icon can change
 while (( $# > 0 )); do
   case "$1" in
     --installer) installer="${2:?--installer needs a path}"; shift 2 ;;
@@ -189,9 +190,10 @@ create_prefix() {
 
 install_app() {
   if [[ -f $APP ]]; then
-    info "Cortex Control is already installed"
+    info "Quad Cortex Control is already installed"
     return
   fi
+  [[ -f $OLD_APP ]] && info "Upgrading to Quad Cortex Control $CC_VERSION. Its installer replaces your older Cortex Control."
   app_running && die "Cortex Control is running. Quit it first: stompgate --quit"
   find_installer
 
@@ -208,32 +210,36 @@ install_app() {
 
   if [[ $mode == "silent" ]]; then
     info "Installing Cortex Control silently"
-    umu "$installer" /exenoui /qn >/dev/null 2>&1 || true
+    # Inno Setup since 4.2.0; earlier installers took /exenoui /qn.
+    umu "$installer" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- >/dev/null 2>&1 || true
   else
-    info "Opening Neural DSP's setup wizard. Accept the license and keep the defaults."
+    info "Opening Neural DSP's setup wizard. Accept the license, keep the defaults, and don't launch the app from the wizard."
     umu "$installer" >/dev/null 2>&1 || true
   fi
 
-  [[ -f $APP ]] || die "Cortex Control.exe was not found after the installer ran. Did it finish?"
+  [[ -f $APP ]] || die "Quad Cortex Control.exe was not found after the installer ran. Did it finish?"
   if [[ $(sha256sum "$APP" | cut -d' ' -f1) == "$CC_APP_SHA256" ]]; then
-    info "Installed Cortex Control $CC_VERSION (verified)"
+    info "Installed Quad Cortex Control $CC_VERSION (verified)"
   else
-    warn "Cortex Control.exe does not match the tested $CC_VERSION build."
+    warn "Quad Cortex Control.exe does not match the tested $CC_VERSION build."
   fi
+  refresh_icon=1
 }
 
 clean_wine_menu() {
   # Wine's installer integration adds its own menu entries; the package
   # provides a single proper one instead.
-  local data="${XDG_DATA_HOME:-$HOME/.local/share}" desktop
-  rm -rf "$data/applications/wine/Programs/Cortex Control"
-  rm -f "$data/desktop-directories/wine-Programs-Cortex Control.directory"
+  local data="${XDG_DATA_HOME:-$HOME/.local/share}" desktop name
   desktop="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
-  rm -f "$desktop/Cortex Control.desktop" "$desktop/Cortex Control.lnk"
+  for name in "Cortex Control" "Quad Cortex Control"; do
+    rm -rf "$data/applications/wine/Programs/$name"
+    rm -f "$data/desktop-directories/wine-Programs-$name.directory"
+    rm -f "$desktop/$name.desktop" "$desktop/$name.lnk"
+  done
 }
 
 install_icon() {
-  if compgen -G "$ICON_DIR/*/apps/stompgate-cortex-control.png" >/dev/null; then
+  if (( ! refresh_icon )) && compgen -G "$ICON_DIR/*/apps/stompgate-cortex-control.png" >/dev/null; then
     return
   fi
   if ! command -v wrestool >/dev/null || ! command -v icotool >/dev/null; then
@@ -401,8 +407,8 @@ check_qc_access
 
 cat <<'EOF'
 
-Done. Start "Cortex Control" from the Omarchy app launcher (Super + Space),
-press Super + Shift + Q, or run: stompgate
+Done. Start "Quad Cortex Control" from the Omarchy app launcher (Super + Space),
+press Super + Ctrl + Alt + Q, or run: stompgate
 Keyboard shortcuts: Super + K and search "Stompgate", or run: stompgate --keys
 Check the setup any time with: stompgate-doctor
 

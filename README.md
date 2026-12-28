@@ -1,14 +1,14 @@
 # Stompgate
 
-**Stompgate** runs Neural DSP's **Cortex Control**, the Windows editor for the
-Quad Cortex, on [Omarchy](https://omarchy.org). *Unofficial; not affiliated
+**Stompgate** runs Neural DSP's **Quad Cortex Control** (called Cortex Control
+before 4.2.0, and for short here), the Windows editor for the Quad Cortex, on [Omarchy](https://omarchy.org). *Unofficial; not affiliated
 with Neural DSP or Omarchy.*
 
 Stompgate is the name of this community project, not of a Neural DSP product. It runs through Proton, and the Quad Cortex
 connects over USB, so you don't need a Windows VM. It also integrates with
 Omarchy:
 
-- **App launcher:** Cortex Control has its own entry, opened with Super + Space.
+- **App launcher:** Quad Cortex Control has its own entry, opened with Super + Space.
 - **Tiling:** the editor tiles like any other window at any tile size, on any
   screen, without its UI getting cut off.
 - **Bar widget:** shows the QC's status and gives quick controls.
@@ -52,7 +52,7 @@ Omarchy:
 - **A GPU with a Vulkan driver.** The editor draws through DXVK. Omarchy
   installs the NVIDIA, AMD or Intel Vulkan driver for your card.
 - **A Quad Cortex or Quad Cortex mini**, connected with a USB **data** cable.
-- **The official Cortex Control 4.1.0 Windows installer** from
+- **The official Quad Cortex Control 4.2.0 Windows installer** from
   [neuraldsp.com/downloads](https://neuraldsp.com/downloads). If it isn't in
   `~/Downloads`, setup downloads it from Neural DSP.
 - **About 2 GB of disk space** for the pinned GE-Proton, umu's Steam runtime
@@ -84,8 +84,8 @@ It depends on `umu-launcher` and doesn't install or replace the system Wine.
 can be run again safely.
 1. Downloads **GE-Proton11-9** and checks it against a pinned SHA-512.
 2. Creates a dedicated Wine prefix in `~/.local/share/stompgate/`.
-3. Checks the installer against the known SHA-256 for 4.1.0, then installs
-   Cortex Control. You choose Neural DSP's setup wizard (shows the license) or a
+3. Checks the installer against the known SHA-256 for 4.2.0, then installs
+   Quad Cortex Control, replacing an older Cortex Control. You choose Neural DSP's setup wizard (shows the license) or a
    silent install (only if you've already accepted the license).
 4. Extracts the app icon from your installed copy.
 5. Adds the Hyprland window rule and keyboard shortcuts, the bar widget and the
@@ -146,8 +146,8 @@ share. Delete `~/.local/share/umu/` yourself if nothing else uses it.
 
 ## Daily use
 
-Start **Cortex Control** from the app launcher (Super + Space), or press
-**Super + Shift + Q**. Omarchy's on-screen display shows "Starting
+Start **Quad Cortex Control** from the app launcher (Super + Space), or press
+**Super + Ctrl + Alt + Q**. Omarchy's on-screen display shows "Starting
 editor…" until the window appears, which takes several seconds. When the QC
 is plugged in and on, the editor connects within a few seconds more.
 
@@ -162,7 +162,7 @@ editor without asking it. If the editor is stuck and won't close,
 
 | Keys | Action |
 |---|---|
-| **Super + Shift + Q** | Show or hide Cortex Control (starts it if closed) |
+| **Super + Ctrl + Alt + Q** | Show or hide Cortex Control (starts it if closed) |
 | **Super + Alt + Q** | Tuner on/off |
 | **Super + Alt + N / P** | Next / previous scene |
 | **Super + Alt + M** | Next mode: Preset → Scene → Stomp |
@@ -245,7 +245,7 @@ stompgate-doctor [--json | --status]
 ### How modes, scenes and footswitches behave
 
 These use the incoming MIDI messages in Neural DSP's
-[Quad Cortex mini manual (4.1.1)](https://neuraldsp.com/manual/quad-cortex-mini):
+[Quad Cortex mini manual](https://neuraldsp.com/manual/quad-cortex-mini):
 
 | Message | What it does |
 |---|---|
@@ -267,8 +267,9 @@ These use the incoming MIDI messages in Neural DSP's
   effects, in Scene mode they recall scenes, and in Preset mode they load a
   preset from the current bank. **Loading a different preset may discard
   unsaved edits**, so save first.
-- **There's no next/previous preset.** MIDI has no message for it. Load a
-  specific preset with `stompgate-qc preset 38C`.
+- **There's no next/previous preset command yet.** CorOS 4.2.0 added a MIDI
+  message for it (CC#63), which `stompgate-qc` doesn't send. Load a specific
+  preset with `stompgate-qc preset 38C`.
 
 ### Using the Quad Cortex as an audio interface
 
@@ -324,7 +325,7 @@ or talks to the QC.
 | Symptom | What to do |
 |---|---|
 | The Cortex Control UI is cut off in a tile | Install `gamescope` and run `stompgate-setup --display gamescope`. See [Tiling and window size](#tiling-and-window-size). |
-| In gamescope mode the window never appears, or the launcher says it's opening a normal window instead | gamescope 3.16.31 and later wait for a configure that Hyprland 0.56.2 never sends after an unmap ([hyprwm/Hyprland#16444](https://github.com/hyprwm/Hyprland/pull/16444), fixed upstream but not released). Downgrade to gamescope 3.16.28 (`sudo pacman -U /var/cache/pacman/pkg/gamescope-3.16.28-1-x86_64.pkg.tar.zst` if it's still cached, otherwise from the [Arch Linux Archive](https://archive.archlinux.org/packages/g/gamescope/)) and add `IgnorePkg = gamescope` to `/etc/pacman.conf` until Hyprland updates. The doctor reports this. |
+| In gamescope mode the window never appears, or the launcher says it's opening a normal window instead | gamescope 3.16.31 and later need Hyprland 0.57.0 or later ([hyprwm/Hyprland#16444](https://github.com/hyprwm/Hyprland/pull/16444)). Update Hyprland (`omarchy update`). If you pinned gamescope with `IgnorePkg = gamescope` in `/etc/pacman.conf`, you can remove that. The doctor reports this. |
 | The QC doesn't connect | Use a data cable and the logged-in desktop session. Run the doctor. Its "Quad Cortex … accessible" line must be OK. |
 | Repeated `hidraw_device_set_output_report … Broken pipe` in the Wine log | Known and harmless: the QC rejects one optional message, and everything else works. |
 | Scene, tuner or mode buttons do nothing | Turn on MIDI OVER USB on the QC and check its MIDI channel (1 or OMNI). `~/.local/state/stompgate/qc.log` shows what was sent. |
@@ -363,6 +364,11 @@ Tested by hand in October 2026 on:
 - **App:** the editor draws; it connects over USB and shows the live preset
   grid, CPU load and the account linked on the device; it fetches from Cortex
   Cloud.
+- **Quad Cortex Control 4.2.0** (December 2026, CorOS 4.2.0, Hyprland 0.57.2, gamescope
+  3.17.0, Quad Cortex mini): upgrading from 4.1.0, starting, hiding, showing and
+  quitting in both display modes; connecting, showing the live preset and editing it; and
+  the show/hide, tuner, scene, tap tempo and mode shortcuts. The rest of this
+  list was tested with 4.1.0.
 - **Install:** a full uninstall followed by a reinstall from the package
   completes.
 - **Window and shortcuts:** show and hide; keyboard shortcuts with OSD
@@ -375,6 +381,7 @@ Tested by hand in October 2026 on:
   (PipeWire), with playback through another interface.
 
 **Not tested yet.** Reports are welcome; see [COMPATIBILITY.md](COMPATIBILITY.md):
+- **Quad Cortex Control 4.2.0:** footswitch shortcuts and recording.
 - **Devices:** the **full-size Quad Cortex**. It's included in the udev rule
   and the controls, and Mordeton's project confirms it works under Proton.
 - **Graphics:** AMD and Intel.

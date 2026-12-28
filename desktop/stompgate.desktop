@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Cortex Control
+Name=Quad Cortex Control
 GenericName=Quad Cortex Editor
 Comment=Edit presets on the Neural DSP Quad Cortex, via Stompgate (unofficial)
 Exec=stompgate

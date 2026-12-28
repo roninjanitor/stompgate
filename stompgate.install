@@ -10,7 +10,7 @@ post_install() {
 
 Stompgate: Cortex Control for Omarchy (unofficial):
   1. Run as your user: stompgate-setup
-  2. Start "Cortex Control" from the app launcher, or run: stompgate
+  2. Start "Quad Cortex Control" from the app launcher, or run: stompgate
   3. Check things any time with: stompgate-doctor
 
 Neural DSP's installer and app are not included; setup uses your own copy.
@@ -21,6 +21,15 @@ MSG
 
 post_upgrade() {
   _reload_udev
+  # $2 is the version being replaced.
+  if (( $(vercmp "$2" 0.5.0) < 0 )); then
+    cat <<'MSG'
+
+Stompgate now runs Quad Cortex Control 4.2.0 (formerly Cortex Control).
+Quit the editor, then run as your user: stompgate-setup
+
+MSG
+  fi
 }
 
 post_remove() {

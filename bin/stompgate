@@ -143,7 +143,8 @@ if [[ ! -f $APP || ! -x $PROTON_DIR/proton ]]; then
   if [[ ! -t 0 ]] && command -v omarchy-launch-floating-terminal-with-presentation >/dev/null; then
     exec omarchy-launch-floating-terminal-with-presentation stompgate-setup
   fi
-  die "Cortex Control is not set up yet. Run: stompgate-setup"
+  [[ -f $OLD_APP ]] && die "This version of Stompgate needs Quad Cortex Control $CC_VERSION. Run stompgate-setup to upgrade."
+  die "Quad Cortex Control is not set up yet. Run: stompgate-setup"
 fi
 
 # Reuse an existing window instead of starting a second copy on the same QC.

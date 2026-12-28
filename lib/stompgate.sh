@@ -1,12 +1,12 @@
 # Shared settings and helpers for the stompgate commands. Sourced, not run.
 
 # Pinned inputs. Change these together and retest before bumping.
-CC_VERSION="4.1.0"
-CC_INSTALLER_SHA256="c03942a0631afd195d3d70febf91384bf39cb7101014146f26f5ba65fd73228c"
-CC_APP_SHA256="9be548fb6cbd2e8c80715015c2a2f0f248c9b01a7165004e2b017ffe2b14e65a"
+CC_VERSION="4.2.0"
+CC_INSTALLER_SHA256="a6a6bb9221cc9fc9d921c629231c9c45134e2e9fa76f516d3a2e6b6b9d45fd11"
+CC_APP_SHA256="a98d48dbd21397bf7e799637d1e4ed9fb1b3ef49628827d554fc35746ce0e1bd"
 # Neural DSP's own download link for the official installer (not mirrored here).
-CC_INSTALLER_URL="https://downloads.neuraldsp.com/file/cortex-control-installers/v_$CC_VERSION/windows/Cortex%20Control%20v$CC_VERSION.exe"
-CC_INSTALLER_NAME="Cortex Control v$CC_VERSION.exe"
+CC_INSTALLER_URL="https://downloads.neuraldsp.com/file/cortex-control-installers/v_$CC_VERSION/windows/Quad%20Cortex%20Control%20v$CC_VERSION.exe"
+CC_INSTALLER_NAME="Quad Cortex Control v$CC_VERSION.exe"
 PROTON_VERSION="GE-Proton11-9"
 PROTON_URL="https://github.com/GloriousEggroll/proton-ge-custom/releases/download/$PROTON_VERSION/$PROTON_VERSION-x86_64.tar.gz"
 PROTON_SHA512="30160946a5e4ffdf1f29d6f83a3d27108f6aa71b6aa59095b2c2260fe3a003b62acf8fdcb02a3dfc602b28473f5679d8a3eaee5a8adb141c1dfa01c42888da2d"
@@ -18,8 +18,9 @@ QC_PROTON_HIDRAW="0x152A/0x880A,0x152A/0x892F"
 GAMEID="umu-cortexcontrol"
 WINDOW_CLASS="steam_app_cortexcontrol"
 # jq filter for the Cortex Control window: the app's own XWayland window, or
-# the gamescope window it runs inside (titled after the app).
-WINDOW_JQ='select(.class == "steam_app_cortexcontrol" or (.class == "gamescope" and (.title | startswith("Cortex Control"))))'
+# the gamescope window it runs inside (titled after the app, which Neural DSP
+# renamed from Cortex Control to Quad Cortex Control in 4.2.0).
+WINDOW_JQ='select(.class == "steam_app_cortexcontrol" or (.class == "gamescope" and (.title | test("^(Quad )?Cortex Control"))))'
 APP_MIN_WIDTH=800  # below about 800x570 the app crops its own UI
 APP_RATIO="1.404"
 HIDDEN_WORKSPACE="special:stompgate"
@@ -29,8 +30,10 @@ DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/stompgate"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/stompgate"
 PREFIX="${STOMPGATE_PREFIX:-$DATA_DIR/prefix}"
 PROTON_DIR="$DATA_DIR/proton/$PROTON_VERSION-x86_64"
-APP_DIR="$PREFIX/drive_c/Program Files/Neural DSP/Cortex Control"
-APP="$APP_DIR/Cortex Control.exe"
+APP_DIR="$PREFIX/drive_c/Program Files/Neural DSP/Quad Cortex Control"
+APP="$APP_DIR/Quad Cortex Control.exe"
+# Where 4.1.0 and earlier lived. The 4.2.0 installer removes it.
+OLD_APP="$PREFIX/drive_c/Program Files/Neural DSP/Cortex Control/Cortex Control.exe"
 HYPR_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/hypr"
 HYPR_RULE_FILE="$HYPR_DIR/stompgate.lua"
 HYPR_REQUIRE_LINE='require("default.hypr.require_optional").module("hypr.stompgate")'
@@ -58,10 +61,9 @@ display_mode() {
 # Gamescope 3.16.31 and later hide their window for a moment while Proton
 # starts and then, as xdg-shell requires, wait for a configure before showing
 # it again. Hyprland up to 0.56.2 never sends that configure after an unmap,
-# so the editor runs invisibly. Hyprland fixed this on its main branch
-# (hyprwm/Hyprland#16444, 2026-10-01); until a release ships it, the pair is
-# unusable. Succeeds and prints "<gamescope> <hyprland>" when that pair is
-# installed. Tracking: roninjanitor/stompgate#1.
+# so the editor runs invisibly. Hyprland 0.57.0 fixed this
+# (hyprwm/Hyprland#16444); the check stays for older Hyprlands. Succeeds and
+# prints "<gamescope> <hyprland>" when an affected pair is installed. Tracking: roninjanitor/stompgate#1.
 GAMESCOPE_WAITS_SINCE=3.16.31
 HYPRLAND_FIXED_SINCE=0.57.0
 gamescope_hidden_window_bug() {

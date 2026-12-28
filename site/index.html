@@ -284,7 +284,7 @@ footer a:hover { color: var(--ember); }
   </nav>
 
   <header class="hero">
-    <span class="status"><span class="dot"></span>v0.4.0 · Unofficial · Not affiliated with Neural DSP or Omarchy</span>
+    <span class="status"><span class="dot"></span>v0.5.0 · Unofficial · Not affiliated with Neural DSP or Omarchy</span>
     <h1>Your Quad Cortex, <span class="glow">on&nbsp;Omarchy.</span></h1>
     <p class="lede">Stompgate runs Neural DSP's <b>Cortex Control</b> editor on Omarchy Linux through Proton, with the Quad Cortex connected over USB. <b>No Windows VM.</b> It tiles like a native window and adds keyboard shortcuts, a bar widget and MIDI controls.</p>
     <div class="cta">
@@ -316,7 +316,7 @@ footer a:hover { color: var(--ember); }
       <a class="cell" href="#keys"><span class="n">02 — KEYS <i>↓</i></span><h3>Keyboard shortcuts</h3><p>Show or hide the editor, toggle the tuner, step through scenes and modes, and press footswitches, with feedback on Omarchy's on-screen display.</p></a>
       <a class="cell" href="#widget"><span class="n">03 — BAR <i>↓</i></span><h3>Bar widget</h3><p>Appears while the editor is open. Shows the QC's status and gives quick controls for modes, scenes, footswitches, the tuner and audio levels.</p></a>
       <a class="cell" href="https://github.com/roninjanitor/stompgate#how-modes-scenes-and-footswitches-behave"><span class="n">04 — MIDI <i>↗</i></span><h3>MIDI over USB</h3><p>Scene, tuner, mode, tap tempo and footswitch control, sent straight to the QC from the keyboard, the widget or a terminal.</p></a>
-      <a class="cell" href="https://github.com/roninjanitor/stompgate#daily-use"><span class="n">05 — MENU <i>↗</i></span><h3>Menu and launcher</h3><p>Cortex Control in the app launcher, and Stompgate entries under Trigger and Learn in the Omarchy menu.</p></a>
+      <a class="cell" href="https://github.com/roninjanitor/stompgate#daily-use"><span class="n">05 — MENU <i>↗</i></span><h3>Menu and launcher</h3><p>Quad Cortex Control in the app launcher, and Stompgate entries under Trigger and Learn in the Omarchy menu.</p></a>
       <a class="cell" href="https://github.com/roninjanitor/stompgate#troubleshooting"><span class="n">06 — DOCTOR <i>↗</i></span><h3>A doctor</h3><p><code>stompgate-doctor</code> checks the whole setup, from Proton and the udev rule to the QC's USB, MIDI and audio, and says what to fix.</p></a>
     </div>
     <figure class="hud" id="tiled" style="margin-top:64px">
@@ -338,7 +338,7 @@ footer a:hover { color: var(--ember); }
         <h2>Hands on the keyboard.</h2>
         <table>
           <tr><th>Keys</th><th>Action</th></tr>
-          <tr><td><kbd>Super</kbd><kbd>Shift</kbd><kbd>Q</kbd></td><td>Show or hide Cortex Control</td></tr>
+          <tr><td><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Q</kbd></td><td>Show or hide Cortex Control</td></tr>
           <tr><td><kbd>Super</kbd><kbd>Alt</kbd><kbd>Q</kbd></td><td>Tuner on/off</td></tr>
           <tr><td><kbd>Super</kbd><kbd>Alt</kbd><kbd>N</kbd> <kbd>P</kbd></td><td>Next / previous scene</td></tr>
           <tr><td><kbd>Super</kbd><kbd>Alt</kbd><kbd>M</kbd></td><td>Preset → Scene → Stomp</td></tr>
@@ -375,8 +375,8 @@ footer a:hover { color: var(--ember); }
 <pre id="setup-cmds"><span class="p">$ </span>stompgate-setup        <span class="c"># no sudo</span>
 <span class="p">$ </span>omarchy restart shell  <span class="c"># loads the bar widget</span></pre>
           </div>
-          <p class="sub">Setup installs Cortex Control for you; there's nothing to download or run by hand. It fetches the official <b>Cortex Control 4.1.0</b> installer straight from Neural DSP, checks it by hash, and lets you pick Neural DSP's setup wizard, which shows their license, or a silent install if you've already accepted it. It also downloads a pinned GE-Proton, keeps everything in your home folder, and adds the window rule, shortcuts, bar widget and menu entries. Takes a few minutes.</p>
-          <p class="sub">Why 4.1.0 and not the latest? Each release is tested under Proton before Stompgate supports it, so setup refuses any other version. Already downloaded 4.1.0? Setup uses the copy in <code>~/Downloads</code>.</p>
+          <p class="sub">Setup installs Cortex Control for you; there's nothing to download or run by hand. It fetches the official <b>Quad Cortex Control 4.2.0</b> installer straight from Neural DSP, checks it by hash, and lets you pick Neural DSP's setup wizard, which shows their license, or a silent install if you've already accepted it. It also downloads a pinned GE-Proton, keeps everything in your home folder, and adds the window rule, shortcuts, bar widget and menu entries. Takes a few minutes.</p>
+          <p class="sub">Why one exact version? Each release is tested under Proton before Stompgate supports it, so setup refuses any other version. Already downloaded 4.2.0? Setup uses the copy in <code>~/Downloads</code>.</p>
         </li>
         <li>
           <h3>Connect the Quad Cortex</h3>
@@ -384,7 +384,7 @@ footer a:hover { color: var(--ember); }
         </li>
         <li>
           <h3>Launch</h3>
-          <p>Press <kbd>Super</kbd><kbd>Shift</kbd><kbd>Q</kbd>, or find <b>Cortex Control</b> in the app launcher. The sine wave appears in your bar. If anything looks off, run <code>stompgate-doctor</code>; it checks every piece and says what to fix.</p>
+          <p>Press <kbd>Super</kbd><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Q</kbd>, or find <b>Quad Cortex Control</b> in the app launcher. The sine wave appears in your bar. If anything looks off, run <code>stompgate-doctor</code>; it checks every piece and says what to fix.</p>
         </li>
       </ol>
       <div>
@@ -420,8 +420,8 @@ footer a:hover { color: var(--ember); }
     <div class="split">
       <div class="readout">
         <div><span class="k">Device</span><span>Quad Cortex mini <span class="ok">· OK</span></span></div>
-        <div><span class="k">Software</span><span>Cortex Control 4.1.0 · GE-Proton11-9 · umu-launcher 1.4.4</span></div>
-        <div><span class="k">System</span><span>Omarchy · Hyprland 0.56.2</span></div>
+        <div><span class="k">Software</span><span>Quad Cortex Control 4.2.0 · GE-Proton11-9 · umu-launcher 1.4.4</span></div>
+        <div><span class="k">System</span><span>Omarchy · Hyprland 0.57.2</span></div>
         <div><span class="k">Graphics</span><span>NVIDIA RTX 3060 Ti</span></div>
       </div>
       <div class="pending">

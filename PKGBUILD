@@ -7,9 +7,9 @@
 # included or modified; stompgate-setup installs the user's own copy.
 
 pkgname=stompgate
-pkgver=0.4.0
-pkgrel=1
-pkgdesc='Run Neural DSP Cortex Control (Quad Cortex editor) on Omarchy via umu-launcher and GE-Proton'
+pkgver=0.5.0
+pkgrel=3
+pkgdesc='Run Neural DSP Quad Cortex Control (Quad Cortex editor) on Omarchy via umu-launcher and GE-Proton'
 arch=('any')
 url='https://github.com/roninjanitor/stompgate'
 license=('MIT')

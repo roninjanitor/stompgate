@@ -7,7 +7,7 @@ labels: compatibility
 ```
 Device:            Quad Cortex / Quad Cortex mini
 CorOS version:     (Cortex Control: Device Settings > Device Information)
-Cortex Control:    4.1.0
+Cortex Control:    4.2.0
 GPU and driver:
 Screen:            (resolution, and laptop or external)
 Omarchy version:   (omarchy version)

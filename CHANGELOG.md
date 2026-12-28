@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.5.0
+
+After upgrading the package, quit the editor and run `stompgate-setup`.
+
+### Changed
+- **Quad Cortex Control 4.2.0:** Neural DSP renamed Cortex Control in this
+  release. Setup now installs 4.2.0, whose installer replaces 4.1.0 and whose
+  first start carries the app's settings over. The installer changed from an
+  MSI wrapper to Inno Setup, so the silent install uses its flags. Tested
+  with a Quad Cortex mini on CorOS 4.2.0.
+- **App icon:** setup extracts it again after installing the app.
+- **Invisible editor in gamescope mode:** Hyprland 0.57.0 fixes the cause
+  (hyprwm/Hyprland#16444). Verified on Hyprland 0.57.2 with gamescope 3.17.0.
+  The doctor and README now say to update Hyprland rather than pin gamescope;
+  the fallback to a normal window stays for older versions. Closes #1.
+
+### Fixed
+- **Shortcut clash with Omarchy's Calculator:** show or hide the editor is now
+  **Super + Ctrl + Alt + Q**. Omarchy 4.6.3 uses the old key, Super + Shift + Q,
+  for its Calculator, so one press did both. If you've edited `stompgate.lua`,
+  setup keeps your copy; change the key there yourself.
+- **Upgrade guidance:** the package, launcher and doctor say to run
+  `stompgate-setup` when the installed editor is an older version.
+
 ## 0.4.0
 
 ### Added
